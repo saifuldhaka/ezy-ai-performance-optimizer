@@ -38,6 +38,11 @@ class PluginAnalyzer {
         check_ajax_referer( 'ezy_ai_perf_nonce', 'nonce' );
         if ( ! current_user_can( 'manage_options' ) ) {
             wp_send_json_error( 'Unauthorized' );
+            return;
+        }
+        // get_plugin_data() lives in wp-admin/includes/plugin.php — ensure it is loaded during AJAX.
+        if ( ! function_exists( 'get_plugin_data' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
         }
         wp_send_json_success( $this->generate_report() );
     }

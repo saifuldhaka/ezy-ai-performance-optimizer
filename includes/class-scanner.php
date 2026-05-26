@@ -81,6 +81,17 @@ class Scanner {
 
         try {
             $result = $this->run_full_scan();
+
+            // Track monthly scan count (Free: 10/mo limit display)
+            $scan_count_data = get_option( 'ezy_ai_perf_scan_count', [ 'count' => 0, 'month' => '' ] );
+            $current_month   = gmdate( 'Y-m' );
+            if ( $scan_count_data['month'] !== $current_month ) {
+                $scan_count_data = [ 'count' => 1, 'month' => $current_month ];
+            } else {
+                $scan_count_data['count']++;
+            }
+            update_option( 'ezy_ai_perf_scan_count', $scan_count_data );
+
             wp_send_json_success( $result );
         } catch ( \Throwable $e ) {
             wp_send_json_error( 'Scan error: ' . $e->getMessage() );

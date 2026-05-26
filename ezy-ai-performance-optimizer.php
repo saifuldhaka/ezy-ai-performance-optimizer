@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Ezy AI Performance Optimizer
- * Plugin URI:  https://github.com/saifuldhaka/ezy-ai-performance-optimizer/
- * Description: Next-generation AI-powered WordPress performance plugin. Automatically detects, analyzes, and fixes performance bottlenecks — including heavy plugins, render-blocking scripts, and Core Web Vitals issues — with zero manual effort.
+ * Plugin URI:         https://github.com/saifuldhaka/ezy-ai-performance-optimizer/
+ * Description: The AI-powered WordPress performance plugin that actually makes your site faster. Scans every script, image, and plugin on your site, identifies real bottlenecks, and automatically applies targeted fixes — smart script deferral, lazy loading, LCP preload, WooCommerce-aware optimization, and device-specific rules. Watch your Core Web Vitals (LCP, CLS, INP, TTFB) improve with zero manual effort. Runs weekly auto-scans via WP-Cron and emails you a performance digest. All features unlocked — no upsells, no limits.
  * Version:     2.1.1
  * Author:      eHut.tech
  * Author URI:  https://ehut.tech/
